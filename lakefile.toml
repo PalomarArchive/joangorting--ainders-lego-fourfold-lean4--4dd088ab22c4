@@ -1,0 +1,28 @@
+name = "lego_fourfold_palomar"
+version = "0.1.0"
+description = "Machine-checked Lean 4.36.0 formalization of Gans (2026) Fourfold Is Enough and No-Scale-3 LEGO theorems"
+license = "MIT"
+keywords = ["math", "combinatorics", "lego", "tilings", "connectivity", "checkerboard"]
+defaultTargets = ["LegoFourfold", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LegoFourfold"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

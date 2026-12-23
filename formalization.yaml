@@ -1,0 +1,230 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Fourfold Is Enough and No-Scale-3: Lean 4.36.0 Formalization of Connected LEGO Model Reconstruction (Gans 2026)"
+  description: >-
+    Self-contained Lean 4.36.0 formalization (in module mode, against Mathlib
+    v4.36.0) of Joshua S. Gans (2026), "Fourfold Is Enough: Connected LEGO
+    Models from One Brick Type" (arXiv:2609.09205), building on the connected
+    LEGO brick combinatorics of Søren Eilers (2016) and brick-tiling theory of
+    N. G. de Bruijn (1969). Formalizes and proves all seven core results in
+    namespace LegoFourfold with zero sorry in Solution, zero
+    native_decide/ofReduceBool/Float, and standard axioms
+    [propext, Classical.choice, Quot.sound] only: (1) Theorem 1 (Fourfold Is
+    Enough), showing every finite face-connected voxel model M of volume V
+    admits an exact fourfold enlargement tiled by 8V upright 2x4x1 LEGO bricks
+    with a connected vertical-contact graph (proved via a local four-layer
+    ownerBrick map); (2) Theorem 1 single-cube real sharpness, showing no
+    upright 2x4x1 brick fits inside any shifted real cube [x0, x0+s]^3 for
+    0 < s < 4; (3) the Section 2 ground-supported contact-support corollary
+    (every brick lies at z >= 0 and every brick at z > 0 contacts a brick at
+    z - 1); (4) the Section 3 scale-2 characterization (2P is 2x4-tileable iff P
+    is domino-tileable, proved via lexicographic 2x2-grid alignment induction);
+    (5) Lemma 2 (3P 2x4-tileable implies P is 2x2-square-tileable and
+    domino-tileable, proved via 1D-factored local checkerboard sums over 3x3
+    blocks); (6) Theorem 3 (No-Scale-3: geometric scale 4 always works, scale 2
+    works iff every horizontal slice is domino-tileable, scale 3 implies scale
+    2, and the minimum positive integer geometric tiling scale of any nonempty
+    finite voxel model lies in {1, 2, 4}, never 3); and (7) existential
+    attainment of minimum geometric scales 1, 2, and 4 by finite face-connected
+    models (proved via explicit 4x2x1, 2x1x1, and 1x1x1 block witnesses in
+    LegoFourfold/NoScaleThree.lean).
+  authors:
+    - "Anders Houlberg"
+  responsible_maintainers:
+    - "Anders Houlberg"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05B45"
+    - "05C70"
+    - "52C20"
+
+sources:
+  - title: "Fourfold Is Enough: Connected LEGO Models from One Brick Type"
+    authors:
+      - "Joshua S. Gans"
+    id: "arXiv:2609.09205"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.09205 (September 2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Primary source paper formalized: Theorem 1 (Fourfold Is Enough,
+      single-cube real s < 4 sharpness obstruction, and ground-supported
+      contact-support corollary), Section 3 scale-2 domino characterization,
+      Lemma 2 (local checkerboard 3P -> 2x2-square and domino partition), and
+      Theorem 3 (minimum positive integer geometric tiling scale in {1, 2, 4},
+      never 3, with existential face-connected attainment of all three scales).
+  - title: "The LEGO counting problem"
+    authors:
+      - "Søren Eilers"
+    id: "https://doi.org/10.4169/amer.math.monthly.123.5.415"
+    type: "paper"
+    location: "American Mathematical Monthly 123 (2016), 415-426"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Foundational LEGO brick connectivity and enumeration problem cited by Gans (2026)."
+  - title: "Filling boxes with bricks"
+    authors:
+      - "N. G. de Bruijn"
+    id: "https://doi.org/10.1080/00029890.1969.12000125"
+    type: "paper"
+    location: "American Mathematical Monthly 76 (1969), 37-40"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Classical brick-tiling theory cited by Gans (2026)."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity CLI + Claude Code"
+      models:
+        - "Gemini Neon 4"
+        - "claude-opus-5-6"
+      tool_setup: >-
+        Lean 4.36.0 specification design, pure-combinatorial proof engineering,
+        and multi-kernel verification harness execution.
+    - method: "agent"
+      framework: "Claude Code + Codex CLI"
+      models:
+        - "claude-opus-5-6"
+        - "gpt-6.3-astra"
+      tool_setup: >-
+        Pre-release zero-prior-context blind hostile audits across two
+        independent model families on clean read-only snapshots.
+  notes: >-
+    Directed and maintained by Anders Houlberg (Ainders Math Lab, Copenhagen).
+    Comparator (comparator.json) verifies agreement of the seven selected
+    theorem statements between Challenge.lean and Solution.lean under the
+    permitted axioms [propext, Classical.choice, Quot.sound], alongside
+    independent kernel checks via lake --wfail build, leanchecker --fresh,
+    nanoda, and con-ron (--verified).
+
+status:
+  scope: >-
+    Proves all seven target theorems in namespace LegoFourfold covering the
+    main results of Gans (arXiv:2609.09205): Theorem 1 (fourfold_is_enough),
+    single-cube real sharpness (fourfold_sharp_real), ground-supported
+    contact-support corollary (fourfold_ground_supported), scale-2 domino
+    characterization (scale_two_iff_domino), Lemma 2 local checkerboard
+    obstruction (scale_three_implies_square22_and_domino), Theorem 3 No-Scale-3
+    (min_scale_in_one_two_four), and existential scale attainment
+    (min_scale_witnesses_1_2_4) in Lean 4.36.0 with Mathlib v4.36.0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "LegoFourfold.fourfold_is_enough"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoFourfold.fourfold_sharp_real"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoFourfold.fourfold_ground_supported"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoFourfold.scale_two_iff_domino"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoFourfold.scale_three_implies_square22_and_domino"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoFourfold.min_scale_in_one_two_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LegoFourfold.min_scale_witnesses_1_2_4"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    No substantive mathematical divergences. Two explicit formulation choices:
+    (1) Theorem 1 real sharpness (fourfold_sharp_real) is stated directly as the
+    single-cube containment obstruction proved in Gans Section 2 (no upright
+    2x4x1 brick fits inside any shifted real cube [x0, x0+s]^3 for 0 < s < 4),
+    rather than quantifying over arbitrary real-scaled models; (2) Theorem 3
+    attainment (min_scale_witnesses_1_2_4) is stated existentially over
+    FaceConnected voxel models, with the explicit 4x2x1, 2x1x1, and 1x1x1
+    witness blocks constructed inside the proof in
+    LegoFourfold/NoScaleThree.lean. Comparator (comparator.json) verifies
+    agreement of the seven selected theorem statements between Challenge.lean
+    and Solution.lean under the permitted axioms
+    [propext, Classical.choice, Quot.sound]. Additional concrete non-vacuity
+    checks and negative-control logs are distributed in the companion release
+    verification archive.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-6 (fresh-session blind hostile audits, Rounds 1-3 and post-remediation re-check; not external human peer review)"
+    - "gpt-6.3-astra (Codex CLI xhigh cross-family blind hostile audit; not external human peer review)"
+  notes: >-
+    No external human peer review has been performed yet. Pre-release blind
+    hostile audits by claude-opus-5-6 (Rounds 1-3) and gpt-6.3-astra (xhigh)
+    verified all six Lean source files, all seven theorem statements, and the
+    repository configuration with 0 blockers and 0 majors in the repository.
+    Two major findings reported by gpt-6.3-astra in external verification
+    harness scripts (outside this Lean repository) were remediated and
+    re-verified by claude-opus-5-6 at 0 blockers and 0 majors. Full audit
+    receipts are included in the companion release verification archive.
+
+alignment:
+  namespace: "LegoFourfold"
+  statements:
+    - source: "Theorem 1 (Fourfold Is Enough): existence of an 8V-brick connected 4x enlargement for every face-connected voxel model"
+      lean: "LegoFourfold.fourfold_is_enough"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1 Sharpness: shifted real cube [x0, x0+s]^3 (0 < s < 4) contains no upright 2x4x1 brick"
+      lean: "LegoFourfold.fourfold_sharp_real"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 2 Build-Order Corollary: ground-supported connected 4x assembly with z >= 0 and immediate lower contacting brick for every z > 0"
+      lean: "LegoFourfold.fourfold_ground_supported"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 3 Scale-2 Characterization: 2P is 2x4-tileable iff P is domino-tileable"
+      lean: "LegoFourfold.scale_two_iff_domino"
+      module: "Solution"
+      status: "proved"
+    - source: "Lemma 2 (Local Checkerboard): 3P 2x4-tileable implies P is 2x2-square-tileable and domino-tileable"
+      lean: "LegoFourfold.scale_three_implies_square22_and_domino"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 (No-Scale-3): scale 4 always works, scale 2 iff slices domino-tileable, scale 3 implies scale 2, and minimum integer tiling scale in {1, 2, 4}, never 3"
+      lean: "LegoFourfold.min_scale_in_one_two_four"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 Attainment (Figure 3): existence of finite face-connected models with minimum geometric scales 1, 2, and 4 (proved via explicit 4x2x1, 2x1x1, and 1x1x1 blocks)"
+      lean: "LegoFourfold.min_scale_witnesses_1_2_4"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Anders Houlberg, Ainders Math Lab, Copenhagen (ORCID: 0009-0001-5943-3957).
+  Gratefully acknowledges Joshua S. Gans (University of Toronto) for
+  arXiv:2609.09205, Søren Eilers (University of Copenhagen) for his foundational
+  work on LEGO brick combinatorics, N. G. de Bruijn for classical brick-tiling
+  theory, and the Lean 4, Mathlib4, nanoda, con-ron, and Palomar communities.

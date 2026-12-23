@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LegoFourfold.fourfold_is_enough",
+    "LegoFourfold.fourfold_sharp_real",
+    "LegoFourfold.fourfold_ground_supported",
+    "LegoFourfold.scale_two_iff_domino",
+    "LegoFourfold.scale_three_implies_square22_and_domino",
+    "LegoFourfold.min_scale_in_one_two_four",
+    "LegoFourfold.min_scale_witnesses_1_2_4"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

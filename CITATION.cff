@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "Fourfold Is Enough and No-Scale-3: Lean 4.36.0 Formalization of Connected LEGO Model Reconstruction (Gans 2026)"
+message: "If you use this Lean 4 formalization, please cite it as below."
+type: software
+authors:
+  - family-names: "Houlberg"
+    given-names: "Anders"
+    orcid: "https://orcid.org/0009-0001-5943-3957"
+    affiliation: "Ainders Math Lab, Copenhagen, Denmark"
+version: "1.0.0"
+date-released: "2026-12-23"
+license: "MIT"
+repository-code: "https://github.com/joangorting/ainders-lego-fourfold-lean4"
+keywords:
+  - "lean4"
+  - "formal-verification"
+  - "combinatorics"
+  - "lego-bricks"
+  - "tilings"
+  - "connectivity"
+  - "checkerboard-coloring"
+references:
+  - type: article
+    title: "Fourfold Is Enough: Connected LEGO Models from One Brick Type"
+    authors:
+      - family-names: "Gans"
+        given-names: "Joshua S."
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2609.09205"
