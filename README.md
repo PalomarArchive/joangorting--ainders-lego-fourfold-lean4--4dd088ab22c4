@@ -17,7 +17,9 @@ All seven target theorems are specified in `Challenge.lean` (importing Mathlib `
 ## Proof Architecture
 
 - `LegoFourfold/Defs.lean`: Self-contained definitions matching `Challenge.lean`.
-- `LegoFourfold/Fourfold.lean`: Implements Gans's four-layer staggered construction via a local `ownerBrick` map on `scaleModel 4 M` (eliminating multi-family pairwise disjointness via a single closure invariant `ownerBrick_closed`), proving exact volume tiling, $8V$ brick count, full contact-graph connectivity, real $s < 4$ sharpness, and ground-supported contact support.
+- `LegoFourfold/Fourfold.lean`:
+  - Implements Gans's four-layer staggered construction via a local `ownerBrick` map on `scaleModel 4 M` (eliminating multi-family pairwise disjointness via a single closure invariant `ownerBrick_closed`), proving exact volume tiling, $8V$ brick count, full contact-graph connectivity, and ground-supported contact support (`fourfold_is_enough` and `fourfold_ground_supported`).
+  - Separately proves real-scale sharpness (`fourfold_sharp_real`) by a direct geometric containment argument: in either brick orientation, the proof exhibits two points four units apart along a horizontal axis inside `b.realBox` (`(b.x, b.y, b.z)` and either `(b.x + 4, b.y, b.z)` or `(b.x, b.y + 4, b.z)`) and shows that a shifted real cube of side $0 < s < 4$ cannot contain both.
 - `LegoFourfold/NoScaleThree.lean`: Proves the scale-2 characterization by lexicographic leftmost-lowest $2 \times 2$-grid alignment induction, Lemma 2 via 1D-factored local checkerboard sums over $3 \times 3$ blocks (`segSum_two`, `segSum_four`), horizontal slice decomposition of 3D geometric tilings, the `{1, 2, 4}` trichotomy, and explicit block witnesses for scales `1`, `2`, and `4`.
 
 ## Build & Multi-Kernel Verification
